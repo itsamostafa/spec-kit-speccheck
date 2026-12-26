@@ -1,0 +1,22 @@
+schema_version: "1.0"
+extension:
+  id: speccheck
+  name: SpecCheck
+  version: "0.1.0"
+  description: Review a feature spec for ambiguous business rules and missing acceptance scenarios before implementation.
+  category: process
+  effect: read-only
+  author: Ahmed Mostafa
+  repository: https://github.com/itsamostafa/-spec-kit-speccheck
+  license: MIT
+requires:
+  speckit_version: ">=1.5.1"
+provides:
+  commands:
+    - name: speckit.speccheck.review
+      file: commands/review.md
+      description: Trace business decisions to acceptance scenarios and flag unresolved outcomes.
+tags:
+  - requirements
+  - quality
+  - acceptance-criteria
