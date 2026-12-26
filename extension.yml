@@ -7,7 +7,7 @@ extension:
   category: process
   effect: read-only
   author: Ahmed Mostafa
-  repository: https://github.com/itsamostafa/-spec-kit-speccheck
+  repository: https://github.com/itsamostafa/spec-kit-speccheck
   license: MIT
 requires:
   speckit_version: ">=1.5.1"

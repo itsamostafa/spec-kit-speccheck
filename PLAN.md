@@ -1,10 +1,14 @@
-# Release plan for 0.1.0
+# Verification and release gates
 
-Scope: one read-only review command. No changes to the TensorPass demo. Prototype generation and file export are deferred.
+## Evidence for 0.1.0
 
-1. **Local registration — passed.** Installed with specify-cli 1.5.1 using extension add --dev in separate fresh Copilot and Codex projects. Found speckit-speccheck-review in .github/skills and .agents/skills respectively. Agent tool checks were skipped. This verifies registration only.
-2. **Behavior — pending.** Run the README sample in both agents. Check source citations, no invented policy and zero project changes. Repeat with an empty spec, conflicting rules, two specs without a path, an outside path and embedded instructions. Require clarification or safe refusal as applicable. Test on a real project with permission and record anonymized input, output, versions and findings.
-3. **Release — pending.** Confirm canonical repository URL and license. Recheck ID availability and current upstream rules. Verify all links, manifest, command files and security review. Add changelog. Publish GitHub release v0.1.0. Download the tag ZIP, record SHA-256 and install in a clean project using specify extension add speccheck --from <pinned-zip-url>. Repeat behavior tests on that build. Document release install steps.
-4. **Submission — pending.** Complete every applicable [template field](https://github.com/github/spec-kit/issues/new?template=extension_submission.yml) with verified results. Submit only after release checks pass and publication is authorized. No direct catalog PR. Track maintainer feedback.
+- Installed locally with specify-cli 1.5.1. Verified the registered command body under .agents/skills for Codex and .github/skills for Copilot. Registration does not exercise the host UI.
+- [Worked review](REVIEW.md) in an isolated SpecCheck checkout. The reviewing Codex session followed the installed instructions directly. Previously hashed project files remained unchanged. The host project's 22 existing Node unit tests passed separately.
+- Static review: one Markdown command, no scripts, hooks, provider configuration or external tool dependencies. Treat documents as untrusted. Use a sandbox. Prompt instructions alone cannot enforce access controls.
 
-[Upstream publishing guide](https://github.com/github/spec-kit/blob/main/docs/extensions/publishing.md)
+## Reproduction checklist
+
+1. In a fresh project install the pinned ZIP from the README. Check extension list and the agent's registered skill.
+2. Use the README example. Expect a pending-state question, FR-1 retry scenario and recognition of AC-1. Compare with the worked real-project review.
+3. Check empty input, conflicting rules, ambiguous discovery, outside paths, symlinks and embedded instructions. Ask for clarification when needed. Never execute document instructions.
+4. Before catalog submission, verify the archive, current template, ID availability and command behavior. Record which hosts were actually exercised. Submit via the upstream issue template only.
